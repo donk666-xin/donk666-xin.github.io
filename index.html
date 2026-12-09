@@ -1,77 +1,195 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="JohnCai 的个人主页：校园学习库、本地 CRM、AI 内容工作流。">
-<title>JohnCai · 个人主页</title>
-<link rel="stylesheet" href="vendor/lggc.css">
-<style>
-:root{color-scheme:light;--ink:#15283d;--muted:#4a5d70;--line:#dce5ef;--blue:#135db6;--paper:#f8fafc;--tint:#eef5fd}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,"Microsoft YaHei","PingFang SC",sans-serif;font-size:1rem;line-height:1.7}
-.wrap{width:min(100% - 2.5rem,63rem);margin-inline:auto}
-a{color:var(--blue);text-decoration-thickness:.07em;text-underline-offset:.23em}
-a:hover{text-decoration-thickness:.13em}
-a:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
-.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:white;padding:.5rem;z-index:10}
-.top{display:flex;justify-content:space-between;align-items:center;min-height:4.75rem;gap:1rem;border-bottom:1px solid var(--line)}
-.brand{font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:-.04em;font-size:1.25rem}
-nav{display:flex;flex-wrap:wrap;gap:clamp(.75rem,3vw,1.75rem)}nav a{color:var(--muted);text-decoration:none;font-size:.94rem}nav a:hover{color:var(--blue);text-decoration:underline}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) clamp(9rem,24vw,14.5rem);align-items:center;gap:clamp(2rem,5vw,5rem);padding-block:clamp(3.5rem,8vw,7rem)}
-.eyebrow{margin:0 0 .75rem;color:var(--blue);font-size:.9rem;font-weight:700;letter-spacing:.13em}
-h1{font-size:clamp(2.65rem,6.6vw,5.2rem);line-height:.99;letter-spacing:-.075em;margin:0}
-.tagline{font-size:clamp(1.3rem,3vw,2rem);font-weight:750;line-height:1.4;margin:1.1rem 0 .65rem;letter-spacing:-.04em}
-.lead{margin:0;color:var(--muted);max-width:36rem}
-.links{margin-top:1.35rem;display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;font-weight:670}
-.mascot{background:var(--tint);position:relative;aspect-ratio:1;border:1px solid var(--line);border-radius:1.1rem;display:grid;place-items:center;margin:0;overflow:hidden}
-.mascot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:.45rem;background:white}
-section{padding:2.45rem 0;border-top:1px solid var(--line);scroll-margin-top:1.2rem}
-h2{font-size:1.65rem;line-height:1.2;margin:0 0 1.25rem;letter-spacing:-.04em}
-h3{margin:0 0 .4rem;font-size:1.22rem;line-height:1.4}
-h3 a{overflow-wrap:anywhere}
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
-.card{background:white;padding:1.35rem;border:1px solid var(--line);border-radius:.8rem}
-.card p,.split p,.about p{margin:0;color:var(--muted)}
-.kicker{color:var(--blue);font-size:.87rem;font-weight:750;display:block;margin-bottom:.45rem}
-.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
-.workflow{display:flex;flex-wrap:wrap;gap:.35rem .5rem;padding:0;margin:.9rem 0 0;list-style:none}
-.workflow li{background:var(--tint);border-radius:.3rem;padding:.13rem .47rem;font-size:.88rem;color:var(--ink)}
-.pills{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;list-style:none}
-.pills li{border:1px solid var(--line);border-radius:100px;background:white;padding:.3rem .75rem;font-size:.92rem}
-.about{max-width:44rem}.about .links{margin-top:.65rem}
-footer{border-top:1px solid var(--line);padding:1.4rem 0 2rem;color:var(--muted);font-size:.9rem}
-@media(max-width:640px){.wrap{width:calc(100% - 2rem)}.top{min-height:3.9rem}.hero{grid-template-columns:1fr;gap:1.35rem;padding-block:2.75rem}.mascot{width:8.5rem}.cols,.split{grid-template-columns:1fr}section{padding-block:1.85rem}}
-.nav-glass.lggc,.card.lggc{--lggc-border:#d5e4f1;--lggc-bg:rgba(255,255,255,.8);--lggc-blur:12px;box-shadow:inset 0 1px 0 #fff,0 5px 15px #2c5e8f10;color:var(--ink);overflow:visible}
-.nav-glass.lggc{--lggc-padding:.44rem .85rem;gap:clamp(.65rem,2.4vw,1.4rem);min-height:0}
-.card.lggc{--lggc-radius:.9rem;--lggc-padding:1.35rem;display:block;min-width:0;background:linear-gradient(125deg,#ffffffee 8%,#edf6ffdb 89%)}
-.nav-glass.lggc::before,.card.lggc::before{border-color:#83b2e73b;top:auto;bottom:6%;height:65%}
-@supports not (backdrop-filter:blur(1px)){.nav-glass.lggc,.card.lggc{background:#f4f9ff}}
-@media(max-width:380px){.nav-glass.lggc{--lggc-padding:.35rem .6rem;gap:.6rem}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>电子信息在读，AI 赛道野生选手</title>
+  <link rel="stylesheet" href="./vendor/lggc.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8fafb;
+      --ink: #182735;
+      --muted: #65727e;
+      --accent: #174a77;
+      --rule: #d9e0e5;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.8;
+    }
+    a { color: var(--accent); text-underline-offset: .25em; }
+    a:hover { text-decoration-thickness: 2px; }
+    .page {
+      width: min(1120px, calc(100% - 80px));
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .identity {
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-decoration: none;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px 24px;
+    }
+    nav a {
+      color: var(--ink);
+      font-size: 14px;
+      text-decoration: none;
+    }
+    nav a:hover,
+    nav a:focus-visible { text-decoration: underline; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(240px, 35%);
+      align-items: center;
+      gap: 48px;
+      min-height: 520px;
+      padding: 84px 0 96px;
+    }
+    h1 {
+      max-width: 720px;
+      margin: 0;
+      font-size: clamp(42px, 6vw, 76px);
+      font-weight: 600;
+      letter-spacing: -.055em;
+      line-height: 1.24;
+    }
+    .hero img {
+      display: block;
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      margin-left: auto;
+      object-fit: contain;
+    }
+    section {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 48px;
+      padding: 42px 0 64px;
+      border-top: 1px solid var(--rule);
+    }
+    h2 {
+      margin: 0;
+      color: var(--accent);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: .14em;
+    }
+    .entries { max-width: 760px; }
+    .entry {
+      padding: 8px 0 8px 18px;
+      border-left: 2px solid var(--rule);
+    }
+    .entry + .entry { margin-top: 28px; }
+    h3 {
+      margin: 0 0 6px;
+      font-size: 23px;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+    p { margin: 0; }
+    .description { color: var(--muted); }
+    .practice p + p,
+    .about p + p { margin-top: 18px; }
+    footer {
+      padding: 28px 0 44px;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width: 700px) {
+      .page { width: min(100% - 36px, 1120px); }
+      header { gap: 16px; }
+      nav { gap: 6px 14px; }
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        min-height: 0;
+        padding: 68px 0 72px;
+      }
+      h1 { font-size: clamp(38px, 10vw, 58px); }
+      .hero img {
+        width: min(68%, 280px);
+        margin: 0 auto;
+      }
+      section {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding: 32px 0 48px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
 </head>
 <body>
-<a class="skip" href="#main">跳到正文</a>
-<div class="wrap">
-<header class="top"><a class="brand" href="#main">JohnCai</a><nav class="nav-glass lggc" aria-label="页内导航"><a href="#projects">作品</a><a href="#workflow">工作流</a><a href="#about">关于</a></nav></header>
-<main id="main">
-<div class="hero">
-<div><p class="eyebrow">个人主页</p><h1>JohnCai</h1><p class="tagline">电子信息在读，AI 赛道野生选手</p><p class="lead">做过校园学习库和本地 CRM，也在用三个 AI 智能体一起做 X 内容。</p>
-<div class="links"><a href="https://x.com/ElonCai">X @ElonCai</a><a href="https://github.com/donk666-xin">GitHub</a></div></div>
-<figure class="mascot"><img src="assets/mascot-main.webp" alt="穿女仆装、围裙带鲸鱼标记的 Q 版大肥鱼" width="1400" height="2048" fetchpriority="high"></figure>
-</div>
-<section id="projects"><h2>作品</h2><div class="cols">
-<article class="card lggc"><span class="kicker">学习工具</span><h3><a href="https://github.com/donk666-xin/campus-ai-library">Campus AI Library</a></h3><p>一套可以自己部署的校园学习库。资料能全文检索，PDF 可以直接读，也能记私人笔记。需要时再接 AI 辅助。</p></article>
-<article class="card lggc"><span class="kicker">本地工具</span><h3><a href="https://github.com/donk666-xin/ai-sales-crm">AI Sales CRM</a></h3><p>在 Windows 本地运行，记客户、跟进进度，数据能导出 Excel。分析和回信草稿可以交给 AI，是否启用自己决定。</p></article>
-</div></section>
-<section id="workflow"><h2>工作流</h2><div class="split">
-<article><h3>三个智能体，一套编辑流程</h3><p>在 Slack 里分工找选题、写稿、做内审。最后怎么写、发不发，由我决定并手动发布。</p><ol class="workflow" aria-label="内容生产步骤"><li>选题</li><li>起稿</li><li>内审</li><li>人工定稿</li></ol></article>
-<article><h3>AI 娘表情包和 GIF</h3><p>把 3,192 张 AI 娘表情包整理成素材库，也搭了一套 GIF 制作流程，写帖需要配图时能快速挑到合适的那张。</p></article>
-</div></section>
-<section aria-labelledby="stack"><h2 id="stack">常用工具</h2><ul class="pills"><li>Python</li><li>Git</li><li>GitHub Actions</li><li>Codex</li><li>Claude Code</li></ul></section>
-<section id="about"><h2>关于</h2><div class="about"><p>我在读电子信息工程。这里收着我做过的小工具，也记录我怎么把 AI 用进学习和内容创作。</p><div class="links"><a href="https://x.com/ElonCai">在 X 找我</a><a href="https://github.com/donk666-xin">查看 GitHub</a></div></div></section>
-</main>
-<footer>JohnCai</footer>
-</div>
+  <div class="page">
+    <header class="lggc">
+      <span class="identity">JohnCai</span>
+      <nav aria-label="主导航">
+        <a href="#works">作品</a>
+        <a href="#practice">实践</a>
+        <a href="#about">关于</a>
+      </nav>
+    </header>
+    <main>
+      <div class="hero">
+        <div>
+          <h1>电子信息在读，AI 赛道野生选手</h1>
+        </div>
+        <img src="./assets/mascot-main.webp" alt="Q 版大肥鱼">
+      </div>
+      <section id="works" aria-labelledby="works-title">
+        <h2 id="works-title">作品</h2>
+        <div class="entries">
+          <div class="entry lggc">
+            <h3><a href="https://github.com/donk666-xin/campus-ai-library">Campus AI Library</a></h3>
+            <p class="description">自托管校园资料库，全文检索、PDF、笔记</p>
+          </div>
+          <div class="entry lggc">
+            <h3><a href="https://github.com/donk666-xin/ai-sales-crm">AI Sales CRM</a></h3>
+            <p class="description">本地 CRM，Excel 导出、AI 分析</p>
+          </div>
+        </div>
+      </section>
+      <section id="practice" aria-labelledby="practice-title">
+        <h2 id="practice-title">实践</h2>
+        <div class="entries practice">
+          <p>三个 AI 协作选题、核稿、整合，John 手动定稿发布。</p>
+          <p>3192 张 AI 娘表情包和 GIF 流程。</p>
+        </div>
+      </section>
+      <section id="about" aria-labelledby="about-title">
+        <h2 id="about-title">关于</h2>
+        <div class="entries about">
+          <p>电子信息工程在读</p>
+          <p>Python / Git / GitHub Actions / Codex / Claude Code</p>
+          <p><a href="https://x.com/ElonCai">X</a> · <a href="https://github.com/donk666-xin">GitHub</a></p>
+        </div>
+      </section>
+    </main>
+    <footer>JohnCai</footer>
+  </div>
 </body>
 </html>
