@@ -148,6 +148,57 @@
       html { scroll-behavior: auto; }
     }
   </style>
+<style>
+html { --paper: #e8f1fa; --ink: #102842; --muted: #425a74; --accent: #194b83; --rule: #7591b139; }
+body {
+  background:
+    radial-gradient(ellipse at 84% 12%, #a0ccff 0%, transparent 35rem),
+    radial-gradient(ellipse at 5% 43%, #acd9eb 0%, transparent 34rem),
+    radial-gradient(ellipse at 90% 60%, #d6caf4 0%, transparent 34rem),
+    linear-gradient(155deg, #f6fbff, #deebfa 55%, #eaf2fb);
+}
+.page { padding-top: 22px; }
+header.lggc {
+  --lggc-padding: 10px 14px 10px 20px; --lggc-bg: #ffffff66;
+  --lggc-border: #ffffffbf; --lggc-blur: 24px;
+  display: flex; position: sticky; top: 12px; z-index: 5; min-height: 0;
+  justify-content: space-between;
+}
+.identity { font-size: 15px; }
+nav { gap: 2px; flex-wrap: nowrap; }
+nav a { padding: 5px 12px; border-radius: 999px; font-weight: 600; }
+nav a:hover,nav a:focus-visible { background-color: #ffffff85; }
+.hero { min-height: 470px; padding: 64px 4px 70px; gap: 38px; }
+h1 { color: #142c4c; font-weight: 710; }
+.hero-title-line:nth-child(2) { color: #225b9e; }
+.mascot-frame.lggc {
+  --lggc-padding: 16px; --lggc-radius: 35px; --lggc-bg: #ffffff4d;
+  --lggc-border: #ffffffd9; --lggc-blur: 20px;
+  display: block; margin: 0; width: min(100%, 330px); justify-self: end;
+  background-image: radial-gradient(ellipse at 80% 3%, #f6fcffb3, transparent 70%);
+}
+.mascot-frame img { width: 100%; max-width: none; margin: 0; border-radius: 22px; }
+section { scroll-margin-top: 70px; gap: 26px; }
+#works { padding-top: 30px; }
+#works .entries {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; max-width: none;
+}
+.entry.lggc {
+  --lggc-padding: 19px 21px; --lggc-radius: 24px; --lggc-bg: #ffffff69; --lggc-border: #ffffffcc; --lggc-blur: 20px;
+  align-items: flex-start; justify-content: flex-start;
+  display: block; border-left: 1px solid #ffffffc0; margin: 0;
+  box-shadow: inset 0 1px 2px #fff, inset 0 -1px 2px #ffffff75, 0 12px 30px #2d517820;
+}
+.entry h3 { font-weight: 650; }
+footer { border-color: var(--rule); }
+@media (max-width: 700px) {
+  nav a { padding: 5px 8px; }
+  .hero { padding: 35px 0 42px; min-height: 0; gap: 18px; }
+  .mascot-frame.lggc { --lggc-padding: 10px; width: min(59%, 240px); justify-self: center; }
+  #works .entries { grid-template-columns: 1fr; }
+  section { gap: 16px; }
+}
+</style>
 </head>
 <body>
   <div class="page">
@@ -164,7 +215,7 @@
         <div>
           <h1><span class="hero-title-line">电子信息在读</span><span class="hero-title-line">AI 赛道野生选手<span class="hero-title-fish" aria-hidden="true">🐟</span></span></h1>
         </div>
-        <img src="./assets/mascot-main.webp" alt="Q 版大肥鱼">
+        <figure class="mascot-frame lggc"><img src="./assets/mascot-main.webp" alt="Q 版大肥鱼"></figure>
       </div>
       <section id="works" aria-labelledby="works-title">
         <h2 id="works-title">作品</h2>
