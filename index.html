@@ -25,7 +25,7 @@ h1{font-size:clamp(2.65rem,6.6vw,5.2rem);line-height:.99;letter-spacing:-.075em;
 .lead{margin:0;color:var(--muted);max-width:36rem}
 .links{margin-top:1.35rem;display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;font-weight:670}
 .mascot{background:var(--tint);position:relative;aspect-ratio:1;border:1px solid var(--line);border-radius:1.1rem;display:grid;place-items:center;margin:0;overflow:hidden}
-.mascot svg{width:64%;height:auto}.mascot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:.8rem;background:white}
+.mascot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:.45rem;background:white}
 section{padding:2.45rem 0;border-top:1px solid var(--line);scroll-margin-top:1.2rem}
 h2{font-size:1.65rem;line-height:1.2;margin:0 0 1.25rem;letter-spacing:-.04em}
 h3{margin:0 0 .4rem;font-size:1.22rem;line-height:1.4}
@@ -58,8 +58,7 @@ footer{border-top:1px solid var(--line);padding:1.4rem 0 2rem;color:var(--muted)
 <div class="hero">
 <div><p class="eyebrow">个人主页</p><h1>JohnCai</h1><p class="tagline">电子信息在读，AI 赛道野生选手</p><p class="lead">做过校园学习库和本地 CRM，也在用三个 AI 智能体一起做 X 内容。</p>
 <div class="links"><a href="https://x.com/ElonCai">X @ElonCai</a><a href="https://github.com/donk666-xin">GitHub</a></div></div>
-<!-- 收到主图后把 WebP 放在 dist/assets/mascot-main.webp，并用 README 内的 img 替换占位 SVG。 -->
-<figure class="mascot" aria-label="吉祥物预留位"><svg viewBox="0 0 144 102" role="img" aria-label="鲸鱼占位图" xmlns="http://www.w3.org/2000/svg"><path fill="#2875bb" d="M22 57c11-19 31-28 53-23 15 3 26 12 32 25 8-7 17-10 27-8-1 9-10 18-22 20-7 14-22 21-45 21C40 92 21 79 22 57Z"/><path fill="#bedefb" d="M26 72c13 8 28 11 46 10 12-1 25-5 35-10-7 13-21 20-40 20-21 0-35-7-41-20Z"/><circle cx="47" cy="57" r="3" fill="#fff"/><path d="M63 22c-2-5-6-8-11-9m17 7c2-5 6-8 11-10" stroke="#2875bb" stroke-width="4" stroke-linecap="round" fill="none"/></svg></figure>
+<figure class="mascot"><img src="assets/mascot-main.webp" alt="穿女仆装、围裙带鲸鱼标记的 Q 版大肥鱼" width="1400" height="2048" fetchpriority="high"></figure>
 </div>
 <section id="projects"><h2>作品</h2><div class="cols">
 <article class="card lggc"><span class="kicker">学习工具</span><h3><a href="https://github.com/donk666-xin/campus-ai-library">Campus AI Library</a></h3><p>一套可以自己部署的校园学习库。资料能全文检索，PDF 可以直接读，也能记私人笔记。需要时再接 AI 辅助。</p></article>
