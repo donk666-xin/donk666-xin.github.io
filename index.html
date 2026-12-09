@@ -73,6 +73,12 @@
       letter-spacing: -.055em;
       line-height: 1.24;
     }
+    .hero > div { container-type: inline-size; }
+    .hero-title-line { display: block; white-space: nowrap; }
+    .hero-title-fish { margin-inline-start: .26em; font-size: .72em; letter-spacing: normal; }
+    @supports (font-size: 1cqi) {
+      .hero h1 { font-size: min(76px, max(38px, 6vw), 11.2cqi); }
+    }
     .hero img {
       display: block;
       width: 100%;
@@ -156,7 +162,7 @@
     <main>
       <div class="hero">
         <div>
-          <h1>电子信息在读，AI 赛道野生选手</h1>
+          <h1><span class="hero-title-line">电子信息在读</span><span class="hero-title-line">AI 赛道野生选手<span class="hero-title-fish" aria-hidden="true">🐟</span></span></h1>
         </div>
         <img src="./assets/mascot-main.webp" alt="Q 版大肥鱼">
       </div>
