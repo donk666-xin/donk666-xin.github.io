@@ -3,8 +3,100 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>电子信息在读，AI 赛道野生选手</title>
-  <link rel="stylesheet" href="./vendor/lggc.css">
+  <title>电子信息在读，AI圈的一只小鱼</title>
+  <style>/* MIT License
+
+Copyright (c) 2026 Guochen Wang
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ */
+/*
+ * Project: LGGC-liquid-glass
+ * File: lggc.css
+ * Author: Guochen Wang <guochenwang710@gmail.com>
+ * Copyright (c) 2026 Guochen Wang
+ * License: MIT
+ */
+:root {
+  color-scheme: light;
+}
+
+.lggc {
+  --lggc-radius: 9999px;
+  --lggc-padding: 1rem 1.25rem;
+  --lggc-bg: rgba(255, 255, 255, 0.08);
+  --lggc-border: rgba(51, 51, 51, 0.08);
+  --lggc-blur: 8px;
+  --lggc-highlight: rgba(255, 255, 255, 0.85);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 3.5rem;
+  min-height: 3rem;
+  padding: var(--lggc-padding);
+  border: 1px double var(--lggc-border);
+  border-radius: var(--lggc-radius);
+  background: var(--lggc-bg);
+  color: rgba(17, 24, 39, 0.92);
+  text-decoration: none;
+  vertical-align: middle;
+  box-sizing: border-box;
+  overflow: hidden;
+  isolation: isolate;
+  backdrop-filter: blur(calc(var(--lggc-blur) * 0.35)) saturate(160%);
+  -webkit-backdrop-filter: blur(calc(var(--lggc-blur) * 0.35)) saturate(160%);
+  box-shadow:
+    inset 1.5px -1.5px 1px -1px rgba(255, 255, 255, 0.92),
+    inset -1.5px 1.5px 1px -1px rgba(255, 255, 255, 0.9),
+    inset 0 0 3px rgba(15, 23, 42, 0.35),
+    0 16px 32px rgba(15, 23, 42, 0.14);
+}
+
+.lggc::before,
+.lggc::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.lggc::before {
+  top: 35%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+  border: 1px double rgba(0, 0, 0, 0.9);
+  filter: blur(var(--lggc-blur));
+}
+
+.lggc::after {
+  inset: 0;
+}
+
+.lggc > * {
+  position: relative;
+  z-index: 1;
+}
+</style>
   <style>
     :root {
       color-scheme: light;
@@ -199,6 +291,8 @@ html.glass { --paper: #e8f1fa; --ink: #102842; --muted: #425a74; --accent: #194b
   .glass section { gap: 16px; }
 }
 </style>
+  <link rel="stylesheet" href="./assets/gaze.css">
+  <script defer src="./assets/gaze.js"></script>
 </head>
 <body>
   <div class="page">
@@ -213,9 +307,12 @@ html.glass { --paper: #e8f1fa; --ink: #102842; --muted: #425a74; --accent: #194b
     <main>
       <div class="hero">
         <div>
-          <h1><span class="hero-title-line">电子信息在读</span><span class="hero-title-line">AI 赛道野生选手<span class="hero-title-fish" aria-hidden="true">🐟</span></span></h1>
+          <h1><span class="hero-title-line">电子信息在读</span><span class="hero-title-line">AI圈的一只小鱼<span class="hero-title-fish" aria-hidden="true">🐟</span></span></h1>
         </div>
-        <figure class="mascot-frame lggc"><img src="./assets/mascot-main.webp" alt="Q 版大肥鱼"></figure>
+        <figure class="mascot-frame lggc"><div class="portrait"><div class="breath">
+          <img src="./assets/dafeiyu-front.webp" width="512" height="750" alt="正面的大肥鱼，蓝发女仆装，白围裙上有一只蓝色小鲸鱼">
+          <canvas class="gaze" width="448" height="160" aria-hidden="true" hidden></canvas></div>
+        </div></figure>
       </div>
       <section id="works" aria-labelledby="works-title">
         <h2 id="works-title">作品</h2>
