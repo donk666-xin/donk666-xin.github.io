@@ -291,8 +291,8 @@ html.glass { --paper: #e8f1fa; --ink: #102842; --muted: #425a74; --accent: #194b
   .glass section { gap: 16px; }
 }
 </style>
-  <link rel="stylesheet" href="./assets/gaze.css">
-  <script defer src="./assets/gaze.js"></script>
+  <link rel="stylesheet" href="./assets/gaze.css?v=3.2">
+  <script defer src="./assets/gaze.js?v=3.2"></script>
 </head>
 <body>
   <div class="page">
@@ -312,7 +312,17 @@ html.glass { --paper: #e8f1fa; --ink: #102842; --muted: #425a74; --accent: #194b
         <figure class="mascot-frame lggc"><div class="portrait"><div class="breath">
           <img src="./assets/dafeiyu-front.webp" width="512" height="750" alt="正面的大肥鱼，蓝发女仆装，白围裙上有一只蓝色小鲸鱼">
           <canvas class="gaze" width="448" height="160" aria-hidden="true" hidden></canvas></div>
-        </div></figure>
+        </div>
+          <button type="button" class="fish-talk" aria-label="和大肥鱼打招呼" title="戳戳大肥鱼" hidden></button>
+          <span class="fish-line" role="status" aria-live="polite" aria-atomic="true"></span>
+          <button type="button" class="fish-sound" aria-label="水泡音效" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9h4l5-4v14l-5-4H3z"/>
+              <path class="waves" d="M15.5 9a4.5 4.5 0 0 1 0 6M18.5 6a8.5 8.5 0 0 1 0 12"/>
+              <path class="silent" d="m16 10 5 5m0-5-5 5"/>
+            </svg>
+          </button>
+        </figure>
       </div>
       <section id="works" aria-labelledby="works-title">
         <h2 id="works-title">作品</h2>

@@ -21,14 +21,80 @@
 /* Keep the frame stationary. The picture and its eye layer share a transform. */
 @keyframes inhale {
   0%, 100% { transform: scale(1); }
-  44% { transform: scale(1.0025, 1.009); }
+  42% { transform: scale(1.006, 1.017) rotate(-.35deg); }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .portrait[data-active] .breath {
-    animation: inhale 4.8s ease-in-out infinite;
+    animation: inhale 4.4s ease-in-out infinite;
   }
 }
 @media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
   .gaze { display: none; }
 }
 
+
+/* Independent hit targets keep speech and sound out of the breathing layer. */
+.mascot-frame button {
+  position: absolute;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.fish-talk {
+  inset: var(--lggc-padding);
+  border-radius: 22px;
+}
+.mascot-frame button:focus-visible {
+  outline: 3px solid #2263a9;
+  outline-offset: 2px;
+}
+.mascot-frame .fish-sound {
+  bottom: calc(var(--lggc-padding) + 4px);
+  right: calc(var(--lggc-padding) + 4px);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #255b91;
+  background: #e9f5ffeb;
+  box-shadow: inset 0 0 0 1px #3271b324, inset 0 1px 2px white;
+}
+.fish-sound:hover { background: #d4ebff; }
+.fish-sound svg { display: block; width: 18px; margin: auto; }
+.fish-sound[aria-pressed="true"] .silent,
+.fish-sound[aria-pressed="false"] .waves { display: none; }
+.fish-line {
+  position: absolute;
+  top: calc(var(--lggc-padding) + 8px);
+  inset-inline: 0;
+  margin: auto;
+  width: max-content;
+  max-width: calc(100% - 2 * var(--lggc-padding) - 12px);
+  padding: 10px 16px;
+  border-radius: 19px;
+  background: linear-gradient(165deg, #3378bd, #1b4f8b);
+  box-shadow: 0 5px 14px #143e7536, inset 0 1px #ffffff45;
+  color: white;
+  font: 600 15px/1.5 "Microsoft YaHei", sans-serif;
+  text-align: center;
+  text-wrap: balance;
+  transform-origin: 58% 100%;
+  pointer-events: none;
+}
+.fish-line:empty { display: none; }
+.fish-line::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 55%;
+  width: 15px;
+  height: 10px;
+  background: #1e548f;
+  clip-path: polygon(0 0,100% 0,26% 100%);
+}
+@media (max-width: 700px) {
+  .fish-line { font-size: 13px; padding: 7px 10px; top: calc(var(--lggc-padding) + 4px); }
+  .mascot-frame .fish-sound { width: 34px; height: 34px; }
+}

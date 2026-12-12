@@ -132,8 +132,22 @@
     layer.hidden = true;
     portrait.removeAttribute("data-active");
   }
+  // WebP dimensions can arrive long before the iris pixels. Never cache a
+  // partially loaded portrait, including on an early mousemove or tab restore.
+  let ready = false;
+  async function onPortraitLoad() {
+    if (!image.complete || !image.naturalWidth) return;
+    try {
+      if (image.decode) await image.decode();
+    } catch {
+      stop(); // Keep the unmodified picture if decoding fails.
+      return;
+    }
+    ready = true;
+    enable();
+  }
   function enable() {
-    if (!motion.matches || document.hidden || !image.naturalWidth) return;
+    if (!ready || !motion.matches || document.hidden) return;
     for (const eye of eyes) if (!eye.tile) prepare(eye);
     portrait.setAttribute("data-active", "");
   }
@@ -144,7 +158,7 @@
   document.addEventListener("pointermove", event => {
     if (event.pointerType !== "mouse" || !motion.matches) return stop();
     if (!portrait.hasAttribute("data-active")) enable();
-    if (!eyes[0].tile) return;
+    if (!portrait.hasAttribute("data-active")) return;
     // Measure the stationary viewport, never the breathing child.
     const rect = portrait.getBoundingClientRect();
     const radius = Math.min(330, rect.width * 1.05);
@@ -165,7 +179,115 @@
   window.addEventListener("resize", center);
   document.addEventListener("visibilitychange", refresh);
   motion.addEventListener("change", refresh);
-  image.addEventListener("load", enable, {once: true});
-  enable();
+  if (image.complete) onPortraitLoad();
+  else image.addEventListener("load", onPortraitLoad, {once: true});
 })();
 
+
+// Tap the mascot to hear a pair of bubbles and see a line from the fish.
+(() => {
+  const card = document.querySelector(".mascot-frame");
+  const talk = card.querySelector(".fish-talk");
+  const sound = card.querySelector(".fish-sound");
+  const bubble = card.querySelector(".fish-line");
+  const quiet = matchMedia("(prefers-reduced-motion: reduce)");
+  const lines = [
+    "咕噜！你也来摸鱼啦？",
+    "我就偷吃了一口曝光量。",
+    "嘘，John 以为我在写代码。",
+    "今天的 Bug 是虾味的。",
+    "谁把我的鱼缸接上了 Wi-Fi？",
+    "你往左游，我替你望风。",
+    "围裙上那只鲸鱼？我带的实习生。",
+    "先存个档，我要翻面晒太阳了。",
+    "你一来，我的信号就满格啦！",
+    "别戳啦，呆毛是天线！",
+    "这段代码泡发了，捞一下！",
+    "我数到第三个泡泡就下班。",
+    "今天也给你留了个靠窗的贝壳。",
+    "小声点，隔壁的 AI 刚睡着。",
+    "海底没有周一，我查过了。"
+  ];
+  let deck = [], previous = -1, timer, entrance;
+  function nextLine() {
+    if (!deck.length) {
+      deck = lines.map((_, i) => i);
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      if (previous < 0) {
+        deck.splice(deck.indexOf(0), 1);
+        deck.push(0);
+      } else if (deck.at(-1) === previous) deck.reverse();
+    }
+    previous = deck.pop();
+    return lines[previous];
+  }
+
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  let audio, master, lastPop = -Infinity, muted = false;
+  try { muted = localStorage.getItem("john.fish.muted") === "1"; } catch {}
+  function syncSound() {
+    sound.setAttribute("aria-pressed", String(!muted));
+    sound.title = muted ? "打开水泡音" : "关闭水泡音";
+    if (master) master.gain.setTargetAtTime(muted ? 0 : 1, audio.currentTime, .008);
+  }
+  async function pop() {
+    if (muted || !Audio) return;
+    try {
+      if (!audio) {
+        audio = new Audio();
+        master = audio.createGain();
+        master.connect(audio.destination);
+      }
+      if (audio.state !== "running") await audio.resume();
+      const now = audio.currentTime;
+      if (muted || now - lastPop < .18) return;
+      lastPop = now;
+      for (const [delay, base, peak] of [[0, 380, .11], [.102, 565, .066]]) {
+        const t = now + delay;
+        const wave = audio.createOscillator();
+        const amp = audio.createGain();
+        wave.frequency.setValueAtTime(base, t);
+        wave.frequency.exponentialRampToValueAtTime(base * 1.86, t + .063);
+        wave.frequency.exponentialRampToValueAtTime(base * 1.71, t + .125);
+        amp.gain.setValueAtTime(0, t);
+        amp.gain.linearRampToValueAtTime(peak, t + .009);
+        amp.gain.exponentialRampToValueAtTime(.0001, t + .131);
+        wave.connect(amp).connect(master);
+        wave.start(t);
+        wave.stop(t + .14);
+      }
+    } catch { sound.hidden = true; }
+  }
+  sound.hidden = !Audio;
+  syncSound();
+  sound.addEventListener("click", () => {
+    muted = !muted;
+    syncSound();
+    try { localStorage.setItem("john.fish.muted", muted ? "1" : "0"); } catch {}
+  });
+  function dismiss() {
+    clearTimeout(timer);
+    entrance?.cancel();
+    bubble.textContent = "";
+  }
+  talk.hidden = false;
+  talk.addEventListener("click", () => {
+    clearTimeout(timer);
+    entrance?.cancel();
+    bubble.textContent = nextLine();
+    if (!quiet.matches && bubble.animate) {
+      entrance = bubble.animate([
+        { opacity: 0, transform: "translateY(8px) scale(.93)" },
+        { opacity: 1, transform: "translateY(-1px) scale(1.025)", offset: .72 },
+        { opacity: 1, transform: "none" }
+      ], { duration: 260, easing: "ease-out" });
+    }
+    timer = setTimeout(dismiss, 3400);
+    pop();
+  });
+  card.addEventListener("keydown", e => { if (e.key === "Escape") dismiss(); });
+  quiet.addEventListener("change", () => entrance?.cancel());
+})();
